@@ -110,6 +110,14 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    // Atrás: primero lo atiende el juego (cerrar un menú, confirmar si se sale del grupo).
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript("window.atras ? atras() : false", r -> {
+            if (!"true".equals(r)) finish();
+        });
+    }
+
     /** Lo que el juego puede pedirle a Android. Las llamadas llegan en otro hilo. */
     private class Puente {
         @JavascriptInterface

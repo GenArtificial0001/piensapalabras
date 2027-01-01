@@ -10,7 +10,7 @@
 </head>
 <body>
 <main>
- <header><h1>Piensapalabra</h1><p><b id="pts">0</b> <span id="best"></span></p><button id="sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="ondas" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="cruz" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button></header>
+ <header><h1>Piensapalabra</h1><p><b id="pts" aria-label="Palabras válidas">0</b></p><button id="sonido" class="redondo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="ondas" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="cruz" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button><button id="ajuste" class="redondo" aria-label="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.300 2.500h3.400l.5 2.700 1.900.8 2.300-1.600 2.400 2.400-1.600 2.300.8 1.900 2.700.5v3.400l-2.700.5-.8 1.900 1.600 2.300-2.400 2.400-2.300-1.600-1.900.8-.5 2.700h-3.400l-.5-2.700-1.900-.8-2.300 1.600-2.400-2.400 1.600-2.300-.8-1.900-2.700-.5v-3.400l2.700-.5.8-1.900-1.600-2.300 2.400-2.400 2.300 1.600 1.900-.8z" transform="translate(1.2 .9) scale(.9)"/><circle cx="12" cy="12" r="3.200"/></svg></button></header>
  <div id="board"><div id="hub"><span id="cuenta"><output id="num" role="timer"></output><small id="extra" hidden aria-label="Segundos para terminar de escribir"></small></span><button id="go"></button></div></div>
  <div id="card"><p id="cat"></p>
   <form id="form" autocomplete="off"><input id="word" aria-label="Escribí la palabra" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" hidden><button id="send" hidden>Enviar</button></form>
@@ -20,35 +20,48 @@
  <ul id="players" aria-label="Jugadores"></ul>
  <p id="note" aria-live="polite"></p>
 
- <section id="setup">
-  <h2>Jugadores en este celular</h2>
-  <div id="count" class="row"></div>
-  <h2>Varios celulares por Bluetooth</h2>
-  <div id="bt">
-   <label for="nick">Tu nombre</label><input id="nick" maxlength="14">
-   <div class="row"><button id="host">Crear grupo</button></div>
-   <label for="code">Código del grupo</label>
-   <div class="row"><input id="code" inputmode="numeric" maxlength="4" placeholder="1234"><button id="join">Unirme</button></div>
-  </div>
-  <p id="nobt">Disponible en la app de Android. Un navegador no puede crear grupos por Bluetooth.</p>
-  <h2>Juez de IA</h2>
-  <p id="aiState"></p>
-  <label for="key">Clave de Gemini</label>
-  <div class="row"><input id="key" type="password" autocomplete="off" placeholder="Pegá tu clave"><button id="keySave">Guardar y probar</button></div>
-  <p>Queda guardada solo en este celular. Se crea gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
-  <h2>Cómo se juega</h2>
-  <ol><li>Sacá la tarjeta: vale para toda la partida. En cada tarjeta nueva le toca sacar a otro. Quien la saca puede cambiarla hasta 3 veces antes de presionar una letra.</li><li>Pensá una palabra y presioná su letra inicial.</li><li>Escribila. Al poner dos letras, el reloj se frena y tenés 8 segundos para terminarla: se ven chiquitos al lado.</li><li>No se puede repetir una palabra. Con las 20 letras en rojo, todas vuelven a verde.</li></ol>
-  <p>Versión 6</p>
- </section>
+ <section id="inicio"><p id="resumen"></p><div class="row"><button id="irCrear">Jugar en grupo</button><button id="irJug">Cambiar jugadores</button></div></section>
 
- <section id="lobby" hidden><h2 id="lobbyT"></h2><p id="lobbyCode"></p><p id="lobbyMsg"></p><div class="row"><button id="begin">Empezar</button><button id="leave">Salir</button></div></section>
+ <section id="lobby" hidden><h2 id="lobbyT"></h2><p id="lobbyCode"></p><p id="lobbyMsg"></p><div class="row"><button id="begin">Empezar</button></div></section>
 </main>
 <div id="teclado" role="group" aria-label="Teclado" hidden></div>
 
 <div id="end" role="dialog" aria-modal="true" aria-labelledby="endT" hidden>
  <h2 id="endT"><img id="endImg" alt=""><span id="endTxt" hidden></span></h2><p id="who"></p><p id="why"></p><p id="sum"></p>
  <button id="again" aria-label="Reiniciar la partida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.5v5h-5"/></svg></button>
- <div class="row"><button id="next"></button><button id="menu">Opciones</button></div>
+ <div class="row"><button id="next"></button></div><p id="endAviso"></p>
+ <button id="ajuste2" class="redondo" aria-label="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.300 2.500h3.400l.5 2.700 1.900.8 2.300-1.600 2.400 2.400-1.600 2.300.8 1.900 2.700.5v3.400l-2.700.5-.8 1.900 1.600 2.300-2.400 2.400-2.300-1.600-1.900.8-.5 2.700h-3.400l-.5-2.700-1.900-.8-2.300 1.600-2.400-2.400 1.600-2.300-.8-1.900-2.700-.5v-3.400l2.700-.5.8-1.900-1.600-2.300 2.400-2.400 2.300 1.600 1.900-.8z" transform="translate(1.2 .9) scale(.9)"/><circle cx="12" cy="12" r="3.200"/></svg></button>
+</div>
+
+<div id="ajustes" role="dialog" aria-modal="true" aria-labelledby="ajT" hidden>
+ <div class="tapa"><h2 id="ajT">Configuración</h2><button id="cerrar">Listo</button></div>
+ <div id="tabs" role="tablist"><button role="tab" id="tab-grupo" aria-controls="p-grupo">Grupo</button><button role="tab" id="tab-jugadores" aria-controls="p-jugadores">Jugadores</button><button role="tab" id="tab-reglas" aria-controls="p-reglas">Reglas</button><button role="tab" id="tab-ia" aria-controls="p-ia">IA</button><button role="tab" id="tab-ayuda" aria-controls="p-ayuda">Ayuda</button></div>
+ <div id="hojas">
+  <div id="p-grupo" role="tabpanel" aria-labelledby="tab-grupo">
+   <div id="sinGrupo">
+    <label for="nick">Tu nombre</label><input id="nick" maxlength="14">
+    <h3>Crear un grupo</h3><p>Este celular queda como anfitrión y te da un código.</p><div class="row"><button id="host">Crear grupo</button></div>
+    <h3>Entrar a un grupo</h3><label for="code">Código</label><div class="row"><input id="code" inputmode="numeric" maxlength="4" placeholder="1234"><button id="join">Unirme</button></div>
+   </div>
+   <p id="nobt">Los grupos entre celulares están en la app de Android. Un navegador no puede crearlos por Bluetooth.</p>
+   <div id="conGrupo"><p id="gCod"></p><p id="gRol"></p><ul id="gLista"></ul><div class="row"><button id="gOtra">Reiniciar partida</button><button id="gSalir" class="aviso"></button></div></div>
+  </div>
+  <div id="p-jugadores" role="tabpanel" aria-labelledby="tab-jugadores">
+   <h3>Cuántos juegan en este celular</h3><p>Sumá a quien no tenga celular: se turnan en este, también dentro de un grupo.</p>
+   <div id="count" class="row op"></div><div id="names"></div>
+  </div>
+  <div id="p-reglas" role="tabpanel" aria-labelledby="tab-reglas"><p id="regNota"></p><div id="reglas"></div><div class="row"><button id="fabrica" class="aviso">Volver a las reglas originales</button></div></div>
+  <div id="p-ia" role="tabpanel" aria-labelledby="tab-ia">
+   <p id="aiState"></p><label for="key">Clave de Gemini</label>
+   <div class="row"><input id="key" type="password" autocomplete="off" placeholder="Pegá tu clave"><button id="keySave">Guardar y probar</button></div>
+   <p>Queda guardada solo en este celular. En un grupo alcanza con la del anfitrión. Se crea gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
+  </div>
+  <div id="p-ayuda" role="tabpanel" aria-labelledby="tab-ayuda">
+   <ol><li>Sacá la tarjeta: vale para toda la partida. Cada tarjeta nueva la saca otro jugador, que puede cambiarla antes de presionar una letra.</li><li>Pensá una palabra y presioná su letra inicial.</li><li>Escribila. Al poner dos letras, el reloj se frena y corren los segundos extra, que se ven chiquitos al lado.</li><li>Con las 20 letras en rojo, todas vuelven a verde y se sigue jugando.</li><li>Al terminar seguís en el grupo. Cualquiera puede reiniciar y saca la tarjeta el siguiente jugador.</li></ol>
+   <p id="best"></p><p>Versión 7</p>
+  </div>
+ </div>
+ <div id="conf" role="alertdialog" aria-modal="true" aria-labelledby="confT" hidden><div><p id="confT"></p><div class="row"><button id="nop">No, quedarme</button><button id="si" class="aviso"></button></div></div></div>
 </div>
 <script src="app.js"></script>
 </body>

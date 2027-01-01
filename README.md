@@ -14,6 +14,14 @@ Juego de palabras contra reloj, sin dependencias en la parte web. Un solo códig
 4. Se pierde por tiempo, por letra inicial incorrecta, por repetir una palabra o si el juez la rechaza.
 5. Las letras usadas quedan en rojo hasta completar las 20.
 
+## Configuración
+
+El engranaje reúne grupo, jugadores de este celular (1 a 6), reglas, clave de Gemini y ayuda. En un grupo valen las reglas del anfitrión.
+
+- Perder no saca a nadie del grupo. Solo se sale desde el engranaje, con confirmación, o cuando el anfitrión cierra el grupo.
+- Al terminar, cualquiera reinicia y saca la tarjeta el siguiente jugador.
+- Si se corta la conexión, el celular se reconecta solo y recupera su lugar.
+
 ## Web
 
 En **Settings → Pages**, elegir **Deploy from a branch**, rama `main`, carpeta `/docs`.
