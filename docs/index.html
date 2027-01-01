@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letra al rojo</title>
+<meta name="claude:search" content="Juego de palabras contra reloj en español, parecido a tutti frutti, basta o stop. Se saca una tarjeta con una categoría, se presiona una letra de un tablero realista de madera y bronce y se escribe una palabra; una IA decide si vale. Teclas de neón verde libres, rojas usadas, 10 segundos por turno, de 1 a 6 jugadores.">
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+ <header><h1>Letra al rojo</h1><p><b id="pts">0</b> <span id="best"></span></p></header>
+ <div id="board">
+  <div id="card"><p id="cat"></p>
+   <form id="form" autocomplete="off"><input id="word" aria-label="Escribí la palabra" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" hidden></form>
+   <p id="say" aria-live="polite"></p></div>
+  <div id="dial" aria-hidden="true"><i id="hand"></i></div>
+  <div id="plate"><output id="num" role="timer"></output><button id="go"></button><div id="vote" hidden><button id="yes">Vale</button><button id="no">No vale</button></div></div>
+ </div>
+ <ul id="players" aria-label="Jugadores"></ul>
+ <p id="note" aria-live="polite"></p>
+
+ <section id="setup">
+  <h2>Jugadores en este celular</h2>
+  <div id="count" class="row"></div>
+  <h2>Varios celulares por Bluetooth</h2>
+  <div id="bt">
+   <label for="nick">Tu nombre</label><input id="nick" maxlength="14">
+   <div class="row"><button id="host">Crear grupo</button></div>
+   <label for="code">Código del grupo</label>
+   <div class="row"><input id="code" inputmode="numeric" maxlength="4" placeholder="1234"><button id="join">Unirme</button></div>
+  </div>
+  <p id="nobt">Disponible en la app de Android. Un navegador no puede crear grupos por Bluetooth.</p>
+  <h2>Juez de IA</h2>
+  <p id="aiState"></p>
+  <label for="key">Clave de Gemini</label>
+  <div class="row"><input id="key" type="password" autocomplete="off" placeholder="Pegá tu clave"><button id="keySave">Guardar y probar</button></div>
+  <p>Queda guardada solo en este celular. Se crea gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
+  <h2>Cómo se juega</h2>
+  <ol><li>Sacá la tarjeta: vale para toda la partida.</li><li>Pensá una palabra y presioná su letra inicial.</li><li>Escribila. Al poner dos letras, el reloj se frena y tenés 8 segundos para terminarla.</li><li>No se puede repetir una palabra. Con las 20 letras en rojo, todas vuelven a verde.</li></ol>
+ </section>
+
+ <section id="lobby" hidden><h2 id="lobbyT"></h2><p id="lobbyCode"></p><p id="lobbyMsg"></p><div class="row"><button id="begin">Empezar</button><button id="leave">Salir</button></div></section>
+</main>
+
+<div id="end" role="dialog" aria-modal="true" aria-labelledby="endT" hidden>
+ <h2 id="endT"><img id="endImg" alt=""></h2><p id="who"></p><p id="why"></p><p id="sum"></p>
+ <button id="again" aria-label="Reiniciar la partida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.5v5h-5"/></svg></button>
+ <div class="row"><button id="next"></button><button id="menu">Opciones</button></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
