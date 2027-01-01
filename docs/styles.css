@@ -75,4 +75,24 @@ a{color:#ffd48a}
 .tecleando #board{flex:none;width:min(100%,660px,calc(100vh - var(--tecl) - 128px));width:min(100%,660px,calc(100dvh - var(--tecl) - 128px))}
 .tecleando #card{flex:none;min-height:0;height:108px;padding:10px 32px}
 .tecleando #cat{font-size:clamp(17px,4.8vw,26px)}.tecleando #word{height:36px;font-size:24px}
-#card:has(#vote:not([hidden])){padding-block:24px}
+#card:has(#vote:not([hidden])),#card:has(#cambiar:not([hidden])){padding-block:24px}
+
+/* segundos extra, sonido y animaciones */
+header p{margin-left:auto}
+#sonido{flex:none;width:44px;height:44px;padding:10px;border:1px solid #7a5836;border-radius:50%;background:#1d110be0;color:#ffd48a}#sonido svg{display:block;width:100%}
+#sonido .cruz,#sonido[aria-pressed=false] .ondas{display:none}#sonido[aria-pressed=false] .cruz{display:inline}#sonido[aria-pressed=false]{color:#a08a74}
+#cuenta{display:flex;align-items:baseline;justify-content:center;gap:1.2cqw}
+#num{display:inline-block}#cuenta:has(#extra:not([hidden])) #num{font-size:25cqw}
+#num.frenado{opacity:.38;text-shadow:none}
+#extra{display:inline-block;font-weight:600;font-size:max(15px,7cqw);line-height:1;color:#7c9a72;font-variant-numeric:tabular-nums}
+#extra[hidden]{display:none}
+#extra.activo{color:#b9ffa8;text-shadow:0 0 1.5cqw var(--go),0 0 4cqw var(--go)}#extra.activo.low{color:#ff8f9c;text-shadow:0 0 2cqw var(--stop)}
+#hub.low{animation:pulso 1s ease-in-out infinite}@keyframes pulso{50%{box-shadow:inset 0 0 15cqw #ff2742}}
+#hub::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;background:conic-gradient(#ffb56b00 55%,#ffb56b);-webkit-mask:radial-gradient(closest-side,#0000 93%,#000 94%);mask:radial-gradient(closest-side,#0000 93%,#000 94%);pointer-events:none}
+#hub.juzga::after{opacity:1;animation:giro .9s linear infinite}@keyframes giro{to{transform:rotate(1turn)}}
+#go::after{content:"";position:absolute;inset:13%;border-radius:50%;box-shadow:0 0 7cqw 1cqw #ffc86a;opacity:.15;pointer-events:none;animation:respira 2.4s ease-in-out infinite}@keyframes respira{50%{opacity:.8}}
+.luz,.onda{position:absolute;inset:8%;border-radius:50%;pointer-events:none;z-index:2}
+.luz{background:radial-gradient(#f4ffe9,#7dff5c99 45%,#4dff2e00 75%);opacity:0}.onda{border:3px solid #ff5068}
+.chispa{position:fixed;z-index:9;width:9px;height:9px;border-radius:2px;pointer-events:none}
+#end p,#again,#end .row{animation:sube .45s .15s backwards}@keyframes sube{from{opacity:0;transform:translateY(18px)}}
+#cambiar{min-height:40px;margin-top:4px;padding:0 16px;border:1px solid #8a6a45;border-radius:9px;background:#fff6e0;color:#4a2c10;font-weight:600;font-size:15px;box-shadow:0 2px 0 #8a6a45}

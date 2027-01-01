@@ -10,11 +10,12 @@
 </head>
 <body>
 <main>
- <header><h1>Piensapalabra</h1><p><b id="pts">0</b> <span id="best"></span></p></header>
- <div id="board"><div id="hub"><output id="num" role="timer"></output><button id="go"></button></div></div>
+ <header><h1>Piensapalabra</h1><p><b id="pts">0</b> <span id="best"></span></p><button id="sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="ondas" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="cruz" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button></header>
+ <div id="board"><div id="hub"><span id="cuenta"><output id="num" role="timer"></output><small id="extra" hidden aria-label="Segundos para terminar de escribir"></small></span><button id="go"></button></div></div>
  <div id="card"><p id="cat"></p>
   <form id="form" autocomplete="off"><input id="word" aria-label="Escribí la palabra" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" hidden><button id="send" hidden>Enviar</button></form>
   <p id="say" aria-live="polite"></p>
+  <button id="cambiar" hidden></button>
   <div id="vote" hidden><button id="yes">Vale</button><button id="no">No vale</button></div></div>
  <ul id="players" aria-label="Jugadores"></ul>
  <p id="note" aria-live="polite"></p>
@@ -36,8 +37,8 @@
   <div class="row"><input id="key" type="password" autocomplete="off" placeholder="Pegá tu clave"><button id="keySave">Guardar y probar</button></div>
   <p>Queda guardada solo en este celular. Se crea gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
   <h2>Cómo se juega</h2>
-  <ol><li>Sacá la tarjeta: vale para toda la partida.</li><li>Pensá una palabra y presioná su letra inicial.</li><li>Escribila. Al poner dos letras, el reloj se frena y tenés 8 segundos para terminarla.</li><li>No se puede repetir una palabra. Con las 20 letras en rojo, todas vuelven a verde.</li></ol>
-  <p>Versión 3</p>
+  <ol><li>Sacá la tarjeta: vale para toda la partida. En cada tarjeta nueva le toca sacar a otro. Quien la saca puede cambiarla hasta 3 veces antes de presionar una letra.</li><li>Pensá una palabra y presioná su letra inicial.</li><li>Escribila. Al poner dos letras, el reloj se frena y tenés 8 segundos para terminarla: se ven chiquitos al lado.</li><li>No se puede repetir una palabra. Con las 20 letras en rojo, todas vuelven a verde.</li></ol>
+  <p>Versión 4</p>
  </section>
 
  <section id="lobby" hidden><h2 id="lobbyT"></h2><p id="lobbyCode"></p><p id="lobbyMsg"></p><div class="row"><button id="begin">Empezar</button><button id="leave">Salir</button></div></section>

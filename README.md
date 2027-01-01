@@ -8,7 +8,7 @@ Juego de palabras contra reloj, sin dependencias en la parte web. Un solo códig
 
 ## Reglas
 
-1. Una tarjeta al azar vale para toda la partida. Cambia cuando un jugador pierde.
+1. Una tarjeta al azar vale para toda la partida. Cambia cuando un jugador pierde, y cada tarjeta nueva la saca el siguiente jugador, que puede cambiarla hasta 3 veces antes de presionar una letra.
 2. Hay 10 segundos para pensar. El reloj se frena recién al escribir dos letras y quedan 8 segundos para terminar la palabra.
 3. El tiempo que tarda la IA no descuenta.
 4. Se pierde por tiempo, por letra inicial incorrecta, por repetir una palabra o si el juez la rechaza.
