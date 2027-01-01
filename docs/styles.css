@@ -91,9 +91,10 @@ header p{margin-left:auto}
 #hub.low{animation:pulso 1s ease-in-out infinite}@keyframes pulso{50%{box-shadow:inset 0 0 15cqw #ff2742}}
 #hub::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;background:conic-gradient(#ffb56b00 55%,#ffb56b);-webkit-mask:radial-gradient(closest-side,#0000 93%,#000 94%);mask:radial-gradient(closest-side,#0000 93%,#000 94%);pointer-events:none}
 #hub.juzga::after{opacity:1;animation:giro .9s linear infinite}@keyframes giro{to{transform:rotate(1turn)}}
-#go::after{content:"";position:absolute;inset:13%;border-radius:50%;box-shadow:0 0 7cqw 1cqw #ffc86a;opacity:.15;pointer-events:none;animation:respira 2.4s ease-in-out infinite}@keyframes respira{50%{opacity:.8}}
+#go::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 7cqw 1cqw #ffc86a;opacity:.15;pointer-events:none;animation:respira 2.4s ease-in-out infinite}@keyframes respira{50%{opacity:.8}}
 .luz,.onda{position:absolute;inset:8%;border-radius:50%;pointer-events:none;z-index:2}
 .luz{background:radial-gradient(#f4ffe9,#7dff5c99 45%,#4dff2e00 75%);opacity:0}.onda{border:3px solid #ff5068}
 .chispa{position:fixed;z-index:9;width:9px;height:9px;border-radius:2px;pointer-events:none}
 #end p,#again,#end .row{animation:sube .45s .15s backwards}@keyframes sube{from{opacity:0;transform:translateY(18px)}}
 #cambiar{min-height:40px;margin-top:4px;padding:0 16px;border:1px solid #8a6a45;border-radius:9px;background:#fff6e0;color:#4a2c10;font-weight:600;font-size:15px;box-shadow:0 2px 0 #8a6a45}
+#endTxt{font-size:clamp(34px,10vw,64px);line-height:1.05;overflow-wrap:anywhere}
