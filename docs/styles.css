@@ -59,3 +59,13 @@ a{color:#ffd48a}
 #end .row{justify-content:center}
 @media(min-width:700px){#board{width:min(100%,max(420px,100vh - 170px))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* teclado propio */
+#teclado{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:10px 4px max(10px,env(safe-area-inset-bottom));display:grid;gap:7px;background:#1c100a;border-top:2px solid var(--brass);box-shadow:0 -10px 24px #000b;touch-action:none}
+#teclado div{display:flex;gap:4px;justify-content:center;width:100%;max-width:620px;margin:auto}
+#teclado button{flex:1 1 0;max-width:58px;height:48px;padding:0;border:0;border-radius:8px;font-weight:600;font-size:20px;color:#f6e9d6;background:linear-gradient(#35353a,#151517);box-shadow:0 3px 0 #000,inset 0 1px 0 #66666c;user-select:none;-webkit-user-select:none}
+#teclado button:active{transform:translateY(2px);background:#4a4a50}
+#teclado [data-k=borrar]{flex:1.7 1 0;max-width:96px}
+#teclado [data-k=" "]{flex:2;max-width:none;font-size:15px;font-weight:500}
+#teclado [data-k=enviar]{flex:1.4;max-width:none;color:#33200a;background:linear-gradient(#edc681,#b9843a);box-shadow:0 3px 0 #6d4716,inset 0 1px 0 #fff0c4}
+.tecleando main{padding-bottom:250px}

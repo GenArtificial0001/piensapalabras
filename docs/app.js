@@ -124,7 +124,7 @@ window.red=(ev,id,x)=>{
   else if(ev==='msg'){try{accion(id,JSON.parse(x))}catch{}}}
  else if(rol==='cliente'){
   if(ev==='unido'){$('lobbyMsg').textContent='Conectado. Esperando a que empiece la partida…'}
-  else if(ev==='msg'){let d;try{d=JSON.parse(x)}catch{return}V=d.e;yo=V.js.find(j=>j.k===miClave)?.id??'afuera';tV=performance.now();dibujar()}
+  else if(ev==='msg'){let d;try{d=JSON.parse(x)}catch{return}V=d.e;const n=leer('nick',''),mia=V.js.find(j=>j.k===miClave)||V.js.filter(j=>j.n===n&&j.id!=='host').find((_,i,a)=>a.length===1);yo=mia?.id??'afuera';tV=performance.now();dibujar()}
   else if(ev==='sale'){salir();$('note').textContent='Se cortó la conexión con el grupo.'}}};
 let miClave='';
 function publicar(){V=E;
@@ -144,14 +144,35 @@ const LADO=6.6, POS=[...Array(6).keys()].map(i=>[i,0]).concat([1,2,3,4].map(i=>[
 LETRAS.forEach((l,i)=>{const b=document.createElement('button'),[x,y]=POS[i],p=v=>(v+.3)/LADO*100;b.className='key';b.dataset.l=l;b.textContent=l;b.style.left=p(x)+'%';b.style.top=p(y)+'%';b.style.setProperty('--x',(x+.3)/(LADO-1)*100+'%');b.style.setProperty('--y',(y+.3)/(LADO-1)*100+'%');b.onclick=()=>tecla(l);$('board').append(b)});
 const miTurno=()=>rol==='local'||V.js[V.cur]?.id===yo;
 function tecla(l){if(V.fase!=='think'||!miTurno()||V.usadas.includes(l))return;
- pend=true;$('word').value='';$('word').placeholder=l+'…';$('word').hidden=false;$('word').focus();hacer({t:'letra',v:l})}
+ pend=true;$('word').value='';$('word').placeholder=l+'…';$('word').hidden=false;if(!TACTIL)$('word').focus();
+ hacer({t:'letra',v:l});
+ if(rol==='cliente'){insistir(l,1);dibujar()}}
+// Si el anfitrión no confirma la letra, se la vuelve a pedir junto con lo ya escrito.
+function insistir(l,n){clearTimeout(reintento);reintento=setTimeout(()=>{if(!pend||V.fase!=='think')return;
+ if(n>4){$('note').textContent='El anfitrión no responde. Acerquen los celulares.';return}
+ hacer({t:'letra',v:l});if($('word').value)hacer({t:'borrador',v:$('word').value});insistir(l,n+1)},700)}
+let reintento=0;
+
+/* Teclado propio en pantallas táctiles: el del sistema se cierra o no abre en algunos
+   Android mientras llegan jugadas, y además sugiere palabras. */
+const TACTIL=!!window.Nativo||matchMedia('(pointer:coarse)').matches;
+if(TACTIL){$('word').readOnly=true;$('word').tabIndex=-1}
+function escribir(k){if($('word').hidden)return;const w=$('word');
+ if(k==='enviar')return mandar();
+ w.value=k==='borrar'?w.value.slice(0,-1):(w.value+k).replace(/^ +/,'').slice(0,60);w.scrollLeft=1e4;hacer({t:'borrador',v:w.value})}
+['qwertyuiop','asdfghjklñ','zxcvbnm'].forEach((f,i)=>{const d=document.createElement('div');
+ const t=[...f].map(c=>[c,c.toUpperCase(),c]);if(i===2)t.push(['borrar','⌫','Borrar']);
+ t.forEach(x=>d.append(teclita(...x)));$('teclado').append(d)});
+{const d=document.createElement('div');d.append(teclita(' ','espacio','Espacio'),teclita('enviar','Enviar','Enviar palabra'));$('teclado').append(d)}
+function teclita(k,txt,nom){const b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('aria-label',nom);b.dataset.k=k;
+ b.onpointerdown=e=>{e.preventDefault();escribir(k)};b.onclick=e=>{if(!e.detail)escribir(k)};return b}
 function dibujar(){
  const f=V.fase,mio=miTurno(),j=V.js[V.cur],grupo=V.js.length>1;
  if(f!=='think')pend=false;
  const escribo=mio&&(f==='type'||pend);
  document.querySelectorAll('.key').forEach(b=>{const l=b.dataset.l,u=V.usadas.includes(l);b.classList.toggle('used',u);b.classList.toggle('live',l===V.letra&&['type','judge','vote'].includes(f));b.setAttribute('aria-disabled',u||f!=='think'||!mio);b.setAttribute('aria-label',l+(u?', usada':', libre'))});
  $('cat').textContent=f==='menu'||f==='sala'?'Una palabra, una letra, 10 segundos':f==='card'?(grupo?(mio&&rol!=='local'?'Te toca sacar la tarjeta':`${j.n} saca la tarjeta`):'Mazo mezclado'):V.cat;
- $('word').hidden=!escribo;if(!escribo&&document.activeElement===$('word'))$('word').blur();
+ $('word').hidden=!escribo;$('teclado').hidden=!(escribo&&TACTIL);document.body.classList.toggle('tecleando',escribo&&TACTIL);if(!escribo&&document.activeElement===$('word'))$('word').blur();
  const d={think:mio?(grupo&&rol==='local'?`${j.n}, presioná una letra`:'Presioná una letra verde'):`Piensa ${j?.n}`,type:V.borr||`${j?.n} escribe con ${V.letra}…`,judge:`«${V.borr}»: evaluando…`,vote:`«${V.borr}»: ¿vale?`,ok:`¡Vale «${V.borr}»!`,card:'El reloj arranca al verla'}[f]||'';
  $('say').textContent=escribo?'':d;$('say').classList.toggle('hand',f==='type'&&!!V.borr);
  const voto=f==='vote'&&(rol==='local'||!mio);$('vote').hidden=!voto;
@@ -184,7 +205,7 @@ $('form').onsubmit=e=>{e.preventDefault();mandar()};
 $('yes').onclick=()=>hacer({t:'voto',v:true});$('no').onclick=()=>hacer({t:'voto',v:false});
 $('again').onclick=()=>hacer({t:'otra'});$('next').onclick=()=>hacer({t:'seguir'});$('menu').onclick=$('leave').onclick=salir;
 $('begin').onclick=()=>{if(E.js.length>1)partida()};$('host').onclick=()=>conectar(true);$('join').onclick=()=>conectar(false);
-addEventListener('keydown',e=>{const l=e.key.toUpperCase();if(V.fase==='think'&&!pend&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&LETRAS.includes(l)){e.preventDefault();tecla(l)}});
+addEventListener('keydown',e=>{const l=e.key.toUpperCase();if(TACTIL&&!$('word').hidden&&e.target!==$('word')){const k=e.key==='Backspace'?'borrar':e.key==='Enter'?'enviar':e.key.length===1?e.key:'';if(k){e.preventDefault();escribir(k)}return}if(V.fase==='think'&&!pend&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&LETRAS.includes(l)){e.preventDefault();tecla(l)}});
 let cant=leer('cant',1);
 function botones(){$('count').replaceChildren(...[1,2,3,4,5,6].map(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===cant);b.onclick=()=>{cant=n;guardar('cant',n);botones()};return b}))}
 botones();$('nick').value=leer('nick','');$('bt').hidden=!N;$('nobt').hidden=!!N;estadoIA();dibujar();
