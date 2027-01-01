@@ -19,6 +19,7 @@ jobs:
       - name: Publicar en Releases
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk letra-al-rojo.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk piensapalabra.apk
           gh release view apk >/dev/null 2>&1 || gh release create apk --title "APK de prueba" --notes "Última versión compilada."
-          gh release upload apk letra-al-rojo.apk --clobber
+          gh release upload apk piensapalabra.apk --clobber
+          gh release delete-asset apk letra-al-rojo.apk --yes 2>/dev/null || true

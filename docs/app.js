@@ -30,7 +30,7 @@ setInterval(()=>{
  aguja()},60);
 let ult=0;
 function aguja(){const r=Math.max(0,V.corre?(rol==='cliente'?V.resta-(performance.now()-tV):E.resta):V.resta),s=Math.ceil(r/1000);
- $('hand').style.transform=`rotate(${360-r/SEG*.36}deg)`;$('num').textContent=s;$('num').classList.toggle('low',s<=3);
+ $('num').textContent=s;$('num').classList.toggle('low',s<=3);$('hub').classList.toggle('low',s<=3&&['think','type'].includes(V.fase));
  if(V.corre&&s!==ult&&s<=3&&s>0)beep(520,.05);ult=s}
 
 let ac;
@@ -140,8 +140,9 @@ function conectar(crear){
 function salir(){if(rol!=='local')try{N.salir()}catch{}rol='local';yo='yo';clearTimeout(timer);turno++;E={fase:'menu',cat:'',usadas:[],letra:'',borr:'',msg:'',por:'',js:[],cur:0,resta:SEG*1000,corre:false,nota:''};publicar()}
 
 /* ---------- Pantalla ---------- */
-const LADO=6.6, POS=[...Array(6).keys()].map(i=>[i,0]).concat([1,2,3,4].map(i=>[5,i]),[5,4,3,2,1,0].map(i=>[i,5]),[4,3,2,1].map(i=>[0,i]));
-LETRAS.forEach((l,i)=>{const b=document.createElement('button'),[x,y]=POS[i],p=v=>(v+.3)/LADO*100;b.className='key';b.dataset.l=l;b.textContent=l;b.style.left=p(x)+'%';b.style.top=p(y)+'%';b.style.setProperty('--x',(x+.3)/(LADO-1)*100+'%');b.style.setProperty('--y',(y+.3)/(LADO-1)*100+'%');b.onclick=()=>tecla(l);$('board').append(b)});
+// Teclas sobre una circunferencia; medidas en unidades del render (lado 7,3; radio 3,05).
+const LADO=7.3, RADIO=3.05, CELDA=1;
+LETRAS.forEach((l,i)=>{const b=document.createElement('button'),a=i/LETRAS.length*2*Math.PI,x=LADO/2+RADIO*Math.sin(a)-CELDA/2,y=LADO/2-RADIO*Math.cos(a)-CELDA/2;b.className='key';b.dataset.l=l;b.textContent=l;b.style.left=x/LADO*100+'%';b.style.top=y/LADO*100+'%';b.style.setProperty('--x',x/(LADO-CELDA)*100+'%');b.style.setProperty('--y',y/(LADO-CELDA)*100+'%');b.onclick=()=>tecla(l);$('board').append(b)});
 const miTurno=()=>rol==='local'||V.js[V.cur]?.id===yo;
 function tecla(l){if(V.fase!=='think'||!miTurno()||V.usadas.includes(l))return;
  pend=true;$('word').value='';$('word').placeholder=l+'…';$('word').hidden=false;if(!TACTIL)$('word').focus();
@@ -176,8 +177,8 @@ function dibujar(){
  const d={think:mio?(grupo&&rol==='local'?`${j.n}, presioná una letra`:'Presioná una letra verde'):`Piensa ${j?.n}`,type:V.borr||`${j?.n} escribe con ${V.letra}…`,judge:`«${V.borr}»: evaluando…`,vote:`«${V.borr}»: ¿vale?`,ok:`¡Vale «${V.borr}»!`,card:'El reloj arranca al verla'}[f]||'';
  $('say').textContent=escribo?'':d;$('say').classList.toggle('hand',f==='type'&&!!V.borr);
  const voto=f==='vote'&&(rol==='local'||!mio);$('vote').hidden=!voto;
- const g=$('go');g.textContent=f==='menu'?'Jugar':f==='card'?'Sacar tarjeta':'Enviar';g.hidden=!(f==='menu'||f==='card'&&mio||escribo);g.classList.toggle('solo',!escribo);
- $('num').hidden=voto||!g.hidden&&!escribo;$('num').classList.toggle('small',escribo);
+ const g=$('go');g.textContent=f==='menu'?'Jugar':'Sacar tarjeta';g.hidden=!(f==='menu'||f==='card'&&mio);
+ $('send').hidden=!escribo||TACTIL;$('num').hidden=!g.hidden;
  $('pts').textContent=(rol==='local'?j:V.js.find(x=>x.id===yo))?.pts||0;
  const mios=rol==='local'?V.js:V.js.filter(x=>x.id===yo);const top=Math.max(0,...mios.map(x=>x.pts));if(top>mejor){mejor=top;guardar('best',mejor)}
  $('best').textContent='Récord '+mejor;
@@ -198,7 +199,7 @@ function dibujar(){
 let sonó='';
 $('go').onclick=()=>{audio();
  if(V.fase==='menu'){E.js=[...Array(cant).keys()].map(i=>({id:i,n:'Jugador '+(i+1),pts:0}));E.nota=!claude&&!leer('gemini','')?'Sin clave de Gemini: la mesa decide si la palabra vale.':'';partida();scrollTo(0,0)}
- else if(V.fase==='card')hacer({t:'carta'});else mandar()};
+ else if(V.fase==='card')hacer({t:'carta'})};
 const mandar=()=>{const v=$('word').value.trim();if(v&&!$('word').hidden)hacer({t:'palabra',v})};
 $('word').oninput=()=>hacer({t:'borrador',v:$('word').value});
 $('form').onsubmit=e=>{e.preventDefault();mandar()};

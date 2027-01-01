@@ -1,4 +1,4 @@
-# Letra al rojo
+# Piensapalabra
 
 Juego de palabras contra reloj, sin dependencias en la parte web. Un solo código para la web y para Android.
 
@@ -20,7 +20,7 @@ En **Settings → Pages**, elegir **Deploy from a branch**, rama `main`, carpeta
 
 ## Android
 
-Descargar `letra-al-rojo.apk` desde **Releases**, en cada celular. Uno crea el grupo y pasa el código; los demás se unen. Necesita Android 7 o superior con servicios de Google Play. En Android 12 o anterior también hay que tener la ubicación encendida.
+Descargar `piensapalabra.apk` desde **Releases**, en cada celular. Uno crea el grupo y pasa el código; los demás se unen. Necesita Android 7 o superior con servicios de Google Play. En Android 12 o anterior también hay que tener la ubicación encendida.
 
 `prueba.keystore` es una firma de prueba pública, para poder actualizar la app sin desinstalarla. Para publicar en Google Play hay que crear una firma propia y no subirla al repositorio.
 

@@ -3,21 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Letra al rojo</title>
-<meta name="claude:search" content="Juego de palabras contra reloj en español, parecido a tutti frutti, basta o stop. Se saca una tarjeta con una categoría, se presiona una letra de un tablero realista de madera y bronce y se escribe una palabra; una IA decide si vale. Teclas de neón verde libres, rojas usadas, 10 segundos por turno, de 1 a 6 jugadores.">
+<title>Piensapalabra</title>
+<meta name="claude:search" content="Juego de palabras contra reloj en español, parecido a tutti frutti, basta o stop. Se saca una tarjeta con una categoría, se presiona una letra de un tablero circular realista de madera y bronce y se escribe una palabra; una IA decide si vale. Teclas de neón verde libres, rojas usadas, 10 segundos por turno, de 1 a 6 jugadores.">
 <link rel="icon" href="img/icono.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
- <header><h1>Letra al rojo</h1><p><b id="pts">0</b> <span id="best"></span></p></header>
- <div id="board">
-  <div id="card"><p id="cat"></p>
-   <form id="form" autocomplete="off"><input id="word" aria-label="Escribí la palabra" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" hidden></form>
-   <p id="say" aria-live="polite"></p></div>
-  <div id="dial" aria-hidden="true"><i id="hand"></i></div>
-  <div id="plate"><output id="num" role="timer"></output><button id="go"></button><div id="vote" hidden><button id="yes">Vale</button><button id="no">No vale</button></div></div>
- </div>
+ <header><h1>Piensapalabra</h1><p><b id="pts">0</b> <span id="best"></span></p></header>
+ <div id="board"><div id="hub"><output id="num" role="timer"></output><button id="go"></button></div></div>
+ <div id="card"><p id="cat"></p>
+  <form id="form" autocomplete="off"><input id="word" aria-label="Escribí la palabra" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" hidden><button id="send" hidden>Enviar</button></form>
+  <p id="say" aria-live="polite"></p>
+  <div id="vote" hidden><button id="yes">Vale</button><button id="no">No vale</button></div></div>
  <ul id="players" aria-label="Jugadores"></ul>
  <p id="note" aria-live="polite"></p>
 
@@ -39,7 +37,7 @@
   <p>Queda guardada solo en este celular. Se crea gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
   <h2>Cómo se juega</h2>
   <ol><li>Sacá la tarjeta: vale para toda la partida.</li><li>Pensá una palabra y presioná su letra inicial.</li><li>Escribila. Al poner dos letras, el reloj se frena y tenés 8 segundos para terminarla.</li><li>No se puede repetir una palabra. Con las 20 letras en rojo, todas vuelven a verde.</li></ol>
-  <p>Versión 2</p>
+  <p>Versión 3</p>
  </section>
 
  <section id="lobby" hidden><h2 id="lobbyT"></h2><p id="lobbyCode"></p><p id="lobbyMsg"></p><div class="row"><button id="begin">Empezar</button><button id="leave">Salir</button></div></section>

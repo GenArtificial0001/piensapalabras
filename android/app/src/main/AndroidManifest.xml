@@ -15,7 +15,7 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/icono"
-        android:label="Letra al rojo"
+        android:label="Piensapalabra"
         android:theme="@style/Juego">
         <activity
             android:name=".MainActivity"
